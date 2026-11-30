@@ -13,7 +13,7 @@ provider "aws" {
 module "vpc" {
   source = "../../modules/vpc"
 
-  name_prefix         = "terraform-mentorship-dev"
+  name_prefix         = "${var.project}-${var.environment}"
   vpc_cidr            = var.vpc_cidr
   az_count            = var.az_count
   enable_nat_gateway  = false    # ← dev: no NAT, save $35/month

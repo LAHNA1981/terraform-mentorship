@@ -1,0 +1,54 @@
+name: Terraform Apply
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'envs/**'
+      - 'modules/**'
+      - '.github/workflows/terraform-apply.yml'
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: eu-west-3
+  TF_VERSION: 1.10.1
+
+jobs:
+  apply-dev:
+    name: Apply (dev)
+    runs-on: ubuntu-latest
+    environment: dev        # ← manual approval gate (configure in GitHub)
+    defaults:
+      run:
+        working-directory: envs/dev
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::010438506293:role/github-actions-terraform
+          aws-region: ${{ env.AWS_REGION }}
+          role-session-name: GitHubActions-Apply-${{ github.run_id }}
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+
+      - name: Terraform Init
+        run: terraform init -backend-config="backend.hcl"
+
+      - name: Terraform Apply
+        run: |
+          terraform apply -auto-approve -no-color \
+            -var="environment=dev" \
+            -var="project=terraform-mentorship" \
+            -var="region=${{ env.AWS_REGION }}" \
+            -var="vpc_cidr=10.0.0.0/16" \
+            -var="az_count=2"
