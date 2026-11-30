@@ -25,10 +25,8 @@ resource "aws_iam_role" "github_actions" {
         }
         StringLike = {
   "token.actions.githubusercontent.com:sub" = [
-    "repo:${var.github_org}/${var.github_repo}:ref:refs/heads/*",
-    "repo:${var.github_org}/${var.github_repo}:ref:refs/pull/*",     # ← ADD THIS
-    "repo:${var.github_org}/${var.github_repo}:pull_request",
-    "repo:${var.github_org}/${var.github_repo}:environment:*"
+     "repo:${var.github_org}/${var.github_repo}:*",          # Old format
+     "repo:${var.github_org}@*/${var.github_repo}@*:*"        # New immutable format (wildcards for IDs)
   ]
   }
       }
