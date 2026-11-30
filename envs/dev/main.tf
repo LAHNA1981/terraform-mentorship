@@ -19,3 +19,5 @@ module "vpc" {
   enable_nat_gateway  = false    # ← dev: no NAT, save $35/month
 }
 # Test CI/CD workflow - 2026-11-30 18:44:56
+
+# retry CI
