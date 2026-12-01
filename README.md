@@ -1,2 +1,2 @@
 # terraform-mentorship
-terraform mantorship project
+terraform mentorship project
