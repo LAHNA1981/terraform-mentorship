@@ -22,7 +22,7 @@ resource "random_string" "rand" {
   length  = 24
   special = false
   upper   = false
-  
+
 }
 
 locals {

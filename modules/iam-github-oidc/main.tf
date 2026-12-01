@@ -24,15 +24,11 @@ resource "aws_iam_role" "github_actions" {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
         }
         StringLike = {
-  "token.actions.githubusercontent.com:sub" = concat(
-    [for branch in var.allowed_branches :
-      "repo:${var.github_org}/${var.github_repo}:ref:refs/heads/${branch}"
-    ],
-    [
-      "repo:${var.github_org}/${var.github_repo}:pull_request"
-    ]
-  )
-  }
+          "token.actions.githubusercontent.com:sub" = [
+            "repo:${var.github_org}/${var.github_repo}:*",    # Old format
+            "repo:${var.github_org}@*/${var.github_repo}@*:*" # New immutable format (wildcards for IDs)
+          ]
+        }
       }
     }]
   })
