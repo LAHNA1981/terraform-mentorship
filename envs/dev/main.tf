@@ -17,3 +17,5 @@ module "vpc" {
   az_count           = var.az_count
   enable_nat_gateway = false # ← dev: no NAT, save /month
 }
+
+# test quality gates
