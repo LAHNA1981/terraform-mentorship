@@ -11,7 +11,7 @@ provider "aws" {
 }
 
 module "vpc" {
-  source             = "../../modules/vpc"
+  source             = "git::https://github.com/LAHNA1981/terraform-mentorship.git//modules/vpc?ref=v1.0.0"
   name_prefix        = "${var.project}-${var.environment}"
   vpc_cidr           = var.vpc_cidr
   az_count           = var.az_count
