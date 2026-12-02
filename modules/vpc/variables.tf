@@ -4,7 +4,7 @@ variable "name_prefix" {
   description = "Prefix for all resource names (e.g. terraform-mentorship-dev)"
 }
 
-variable "vpc_cidr" {
+variable "cidr_block" {
   type        = string
   description = "CIDR for the VPC"
 }
