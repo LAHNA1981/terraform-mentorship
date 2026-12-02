@@ -1,4 +1,4 @@
-provider "aws" {
+﻿provider "aws" {
   region = var.region
 
   default_tags {
@@ -12,7 +12,6 @@ provider "aws" {
 
 module "vpc" {
   source = "../../modules/vpc"
-
   name_prefix        = "${var.project}-${var.environment}"
   vpc_cidr           = var.vpc_cidr # ← different from dev (10.0.0.0/16)
   az_count           = var.az_count # ← 3 AZs (HA)
