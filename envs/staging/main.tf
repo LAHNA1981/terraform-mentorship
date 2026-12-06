@@ -1,4 +1,4 @@
-﻿provider "aws" {
+provider "aws" {
   region = var.region
 
   default_tags {
@@ -16,7 +16,7 @@ module "vpc" {
   name_prefix        = "${var.project}-${var.environment}"
   vpc_cidr           = var.vpc_cidr
   az_count           = var.az_count
-  enable_nat_gateway = true    # staging mimics prod
+  enable_nat_gateway = true # staging mimics prod
 }
 
 # test staging pipeline
