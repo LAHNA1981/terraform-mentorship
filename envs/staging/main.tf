@@ -18,3 +18,5 @@ module "vpc" {
   az_count           = var.az_count
   enable_nat_gateway = true    # staging mimics prod
 }
+
+# test staging pipeline
