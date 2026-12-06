@@ -7,7 +7,6 @@ on:
       - 'envs/**'
       - 'modules/**'
       - '.github/workflows/terraform-apply.yml'
-
 permissions:
   id-token: write
   contents: read
@@ -51,4 +50,43 @@ jobs:
             -var="project=terraform-mentorship" \
             -var="region=${{ env.AWS_REGION }}" \
             -var="vpc_cidr=10.0.0.0/16" \
+            -var="az_count=2"
+  apply-staging:
+    name: Apply (staging)
+    runs-on: ubuntu-latest
+    environment: staging        # ← manual approval gate (configure in GitHub)
+    defaults:
+      run:
+        working-directory: envs/staging
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::010438506293:role/github-actions-terraform
+          aws-region: ${{ env.AWS_REGION }}
+          role-session-name: GitHubActions-Apply-${{ github.run_id }}
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+
+      - name: Terraform Init
+        run: terraform init -backend-config="backend.hcl"
+
+      - name: Configure Git for private modules
+        run: |
+          git config --global url."https://oauth2:${{ secrets.GITHUB_TOKEN }}@github.com/".insteadOf "https://github.com/"
+
+      - name: Terraform Apply
+        run: |
+          terraform apply -auto-approve -no-color \
+            -var="environment=staging" \
+            -var="project=terraform-mentorship" \
+            -var="region=${{ env.AWS_REGION }}" \
+            -var="vpc_cidr=10.2.0.0/16" \
             -var="az_count=2"
