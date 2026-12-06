@@ -170,7 +170,7 @@ jobs:
             const fs = require('fs');
             const plan = fs.readFileSync('envs/staging/plan-output.txt', 'utf8');
             const truncated = plan.length > 60000 ? plan.substring(0, 60000) + '\n... (truncated)' : plan;
-            const body = `### 📋 Terraform Plan (staging)\n\`\`\`\n${truncated}\n\`\`\``;  # ← FIXED
+            const body = `### 📋 Terraform Plan (staging)\n\`\`\`\n${truncated}\n\`\`\``;
             github.rest.issues.createComment({
               issue_number: context.issue.number,
               owner: context.repo.owner,
