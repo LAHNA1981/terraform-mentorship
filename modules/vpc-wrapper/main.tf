@@ -24,6 +24,7 @@ module "vpc" {
   # DNS
   enable_dns_hostnames = true
   enable_dns_support   = true
+  map_public_ip_on_launch = true  # ← ADD THIS LINE
 
   # Tags — merge user tags with module defaults
   tags = merge(var.tags, {
