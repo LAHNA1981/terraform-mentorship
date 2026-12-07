@@ -10,7 +10,7 @@ provider "aws" {
   }
 }
 module "vpc" {
-  source = "git::https://github.com/LAHNA1981/terraform-mentorship.git//modules/vpc-wrapper?ref=v1.0.0-wrapper"
+  source = "git::https://github.com/LAHNA1981/terraform-mentorship.git//modules/vpc-wrapper?ref=v1.0.1-wrapper"
 
   name               = "${var.project}-${var.environment}"
   cidr               = var.vpc_cidr
