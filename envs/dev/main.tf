@@ -23,3 +23,5 @@ module "vpc" {
     Project     = var.project
   }
 }
+
+# test wrapper v1.0.1
