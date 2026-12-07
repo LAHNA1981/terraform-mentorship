@@ -11,11 +11,15 @@ provider "aws" {
 }
 
 module "vpc" {
-  source             = "git::https://github.com/LAHNA1981/terraform-mentorship.git//modules/vpc?ref=v1.0.0"
-  name_prefix        = "${var.project}-${var.environment}"
-  vpc_cidr           = var.vpc_cidr
-  az_count           = var.az_count
-  enable_nat_gateway = false # ← dev: no NAT, save /month
-}
+  source = "git::https://github.com/LAHNA1981/terraform-mentorship.git//modules/vpc-wrapper?ref=v1.0.0-wrapper"
 
-# test quality gates
+  name               = "${var.project}-${var.environment}"
+  cidr               = var.vpc_cidr
+  az_count           = var.az_count
+  enable_nat_gateway = false
+
+  tags = {
+    Environment = var.environment
+    Project     = var.project
+  }
+}
