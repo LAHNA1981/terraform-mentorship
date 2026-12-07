@@ -9,11 +9,16 @@ provider "aws" {
     }
   }
 }
-
 module "vpc" {
-  source             = "git::https://github.com/LAHNA1981/terraform-mentorship.git//modules/vpc?ref=v1.0.0"
-  name_prefix        = "${var.project}-${var.environment}"
-  vpc_cidr           = var.vpc_cidr # ← different from dev (10.0.0.0/16)
-  az_count           = var.az_count # ← 3 AZs (HA)
-  enable_nat_gateway = true         # ← NAT enabled (prod needs egress)
+  source = "git::https://github.com/LAHNA1981/terraform-mentorship.git//modules/vpc-wrapper?ref=v1.0.0-wrapper"
+
+  name               = "${var.project}-${var.environment}"
+  cidr               = var.vpc_cidr
+  az_count           = var.az_count
+  enable_nat_gateway = true
+
+  tags = {
+    Environment = var.environment
+    Project     = var.project
+  }
 }
