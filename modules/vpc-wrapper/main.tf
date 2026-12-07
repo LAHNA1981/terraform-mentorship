@@ -31,3 +31,5 @@ module "vpc" {
     ManagedBy = "terraform"
   })
 }
+
+# test terratest CI
