@@ -6,8 +6,7 @@ data "aws_availability_zones" "available" {
 # ---- Call the industry module ----
 module "vpc" {
   source  = "terraform-aws-modules/vpc/aws"
-  version = "~> 5.0"
-
+  version = "~> 6.0"
   name = var.name
   cidr = var.cidr
 
@@ -25,6 +24,7 @@ module "vpc" {
   enable_dns_hostnames = true
   enable_dns_support   = true
   map_public_ip_on_launch = true  # ← ADD THIS LINE
+  enable_flow_log = false # CRITICAL: Ensure flow logs are disabled to avoid the removed log_group_name argument
 
   # Tags — merge user tags with module defaults
   tags = merge(var.tags, {
