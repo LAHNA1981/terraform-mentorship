@@ -27,3 +27,9 @@ variable "alb_listener_arn" {
   description = "ARN of the ALB listener that API Gateway routes traffic to via the VPC Link"
   type        = string
 }
+
+variable "tags" {
+  type        = map(string)
+  description = "Additional tags for all resources"
+  default     = {}
+}

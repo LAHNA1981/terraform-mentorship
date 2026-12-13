@@ -3,12 +3,14 @@ resource "aws_apigatewayv2_vpc_link" "this" {
   name               = "${var.name}-vpc-link"
   security_group_ids = var.security_group_ids # Security group allowing egress to ALB
   subnet_ids         = var.private_subnet_ids # Subnets where the ENIs will be created
+  tags = var.tags  # ← add this
 }
 
 # 2. HTTP API
 resource "aws_apigatewayv2_api" "this" {
   name          = "${var.name}-api"
   protocol_type = "HTTP"
+  tags = var.tags  # ← add this
 }
 
 # 3. JWT Authorizer (Links to Cognito)
