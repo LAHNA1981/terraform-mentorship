@@ -8,7 +8,7 @@ resource "aws_sns_topic" "this" {
 }
 
 resource "aws_sns_topic_subscription" "this" {
-  count = var.sqs_queue_arn == "" ? 0 : 1
+  count = var.create_subscription ? 1 : 0
 
   topic_arn            = aws_sns_topic.this.arn
   protocol             = "sqs"

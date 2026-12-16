@@ -3,8 +3,14 @@ variable "name" {
   type        = string
 }
 
+variable "create_subscription" {
+  description = "Whether to create the SQS subscription"
+  type        = bool
+  default     = true
+}
+
 variable "sqs_queue_arn" {
-  description = "ARN of the SQS queue to subscribe to the topic. If empty, no subscription is created."
+  description = "ARN of the SQS queue (required if create_subscription is true)"
   type        = string
   default     = ""
 }
