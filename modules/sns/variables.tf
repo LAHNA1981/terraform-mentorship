@@ -3,16 +3,16 @@ variable "name" {
   type        = string
 }
 
-variable "kms_master_key_id" {
-  description = "Optional KMS key ID for SSE-KMS encryption. If empty, uses AWS-managed key."
+variable "sqs_queue_arn" {
+  description = "ARN of the SQS queue to subscribe to the topic. If empty, no subscription is created."
   type        = string
   default     = ""
 }
 
-variable "subscriptions" {
-  description = "Map of subscription ARNs to protocols (e.g., { 'arn:aws:sqs:...' = 'sqs' })"
-  type        = map(string)
-  default     = {}
+variable "kms_master_key_id" {
+  description = "Optional KMS key ID for SSE-KMS encryption. If empty, uses AWS-managed key."
+  type        = string
+  default     = ""
 }
 
 variable "tags" {
