@@ -25,3 +25,5 @@ module "vpc" {
 }
 
 # test wrapper v1.0.1
+
+# test infracost
