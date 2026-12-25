@@ -7,3 +7,7 @@ output "service_name" {
   value       = aws_ecs_service.this.name
   description = "ECS service name"
 }
+output "task_role_name" {
+  value       = aws_iam_role.task_execution.name
+  description = "Name of the ECS task execution role"
+}
