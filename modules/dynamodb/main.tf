@@ -1,9 +1,9 @@
 locals {
   tables = {
-    products = { hash_key = "product_id", ttl = false }
-    cart     = { hash_key = "cart_id", ttl = true }
-    users    = { hash_key = "user_id", ttl = false }
-    orders   = { hash_key = "order_id", ttl = false }
+    products = { hash_key = "tenant_id", range_key = "product_id", ttl = false }
+    cart     = { hash_key = "tenant_id", range_key = "cart_id", ttl = true }
+    users    = { hash_key = "tenant_id", range_key = "user_id", ttl = false }
+    orders   = { hash_key = "tenant_id", range_key = "order_id", ttl = false }
   }
 }
 
@@ -13,9 +13,16 @@ resource "aws_dynamodb_table" "this" {
   name         = "${var.name}-${each.key}"
   billing_mode = "PAY_PER_REQUEST"
   hash_key     = each.value.hash_key
+  range_key    = each.value.range_key
+
 
   attribute {
     name = each.value.hash_key
+    type = "S"
+  }
+
+  attribute {
+    name = each.value.range_key
     type = "S"
   }
 
