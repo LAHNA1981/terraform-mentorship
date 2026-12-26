@@ -3,6 +3,20 @@ resource "aws_cognito_user_pool" "this" {
   username_attributes      = ["email"]
   auto_verified_attributes = ["email"]
 
+  # Custom attribute for multi-tenancy
+  schema {
+    name                     = "tenant_id"
+    attribute_data_type      = "String"
+    required                 = false
+    mutable                  = false   # immutable after creation
+    developer_only_attribute = false
+
+    string_attribute_constraints {
+      min_length = 1
+      max_length = 64
+    }
+  }
+
   password_policy {
     minimum_length    = 8
     require_uppercase = true
@@ -27,4 +41,10 @@ resource "aws_cognito_user_pool_client" "this" {
 
   # Prevent user enumeration attacks
   prevent_user_existence_errors = "ENABLED"
+  # Include tenant_id in the ID token
+  read_attributes = [
+    "email",
+    "email_verified",
+    "custom:tenant_id",
+  ]
 }
