@@ -47,4 +47,16 @@ resource "aws_cognito_user_pool_client" "this" {
     "email_verified",
     "custom:tenant_id",
   ]
+
+  callback_urls                        = ["http://localhost:5173/callback", "https://inventory.tamda.cloud/callback"]
+  logout_urls                          = ["http://localhost:5173/", "https://inventory.tamda.cloud/"]
+  allowed_oauth_flows                  = ["code"]
+  allowed_oauth_scopes                 = ["email", "openid", "profile"]
+  allowed_oauth_flows_user_pool_client = true
+  supported_identity_providers         = ["COGNITO"]
+}
+
+resource "aws_cognito_user_pool_domain" "this" {
+  domain       = "${var.name}-auth"
+  user_pool_id = aws_cognito_user_pool.this.id
 }
