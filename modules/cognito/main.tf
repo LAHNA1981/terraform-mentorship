@@ -8,7 +8,7 @@ resource "aws_cognito_user_pool" "this" {
     name                     = "tenant_id"
     attribute_data_type      = "String"
     required                 = false
-    mutable                  = false # immutable after creation
+    mutable                  = true # immutable after creation
     developer_only_attribute = false
 
     string_attribute_constraints {
