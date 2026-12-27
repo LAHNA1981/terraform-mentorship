@@ -72,6 +72,9 @@ resource "aws_lambda_function" "this" {
     aws_cloudwatch_log_group.this,
     aws_iam_role_policy_attachment.logs
   ]
+  environment {
+    variables = var.environment_variables
+  }
 }
 
 # 6. SQS Event Source Mapping (triggers Lambda from SQS)
@@ -80,4 +83,18 @@ resource "aws_lambda_event_source_mapping" "this" {
   function_name    = aws_lambda_function.this.arn
   batch_size       = var.batch_size
   enabled          = true
+}
+
+resource "aws_iam_role_policy" "ses" {
+  name = "${var.name}-ses-policy"
+  role = aws_iam_role.this.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = ["ses:SendEmail", "ses:SendRawEmail"]
+      Resource = "*"
+    }]
+  })
 }
