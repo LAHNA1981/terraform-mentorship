@@ -26,6 +26,10 @@ resource "aws_cognito_user_pool" "this" {
   }
 
   tags = var.tags
+
+  lifecycle {
+    ignore_changes = [schema]   # ← ADD THIS
+  }
 }
 
 resource "aws_cognito_user_pool_client" "this" {
